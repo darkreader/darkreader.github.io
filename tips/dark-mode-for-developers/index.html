@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>How to adopt your website for Adaptive Dark Mode and Dark Reader – Dark Reader tips & tricks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="/images/icon-256.png" />
+    <link rel="stylesheet" type="text/css" href="/styles/tips-topic.css" />
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#141e24" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://darkreader.org/tips/dark-mode-for-developers/" />
+    <meta property="og:title" content="How to adopt your website for Adaptive Dark Mode and Dark Reader – Dark Reader tips & tricks" />
+    <meta property="og:image" content="https://darkreader.org/images/darkreader-screenshot-v5-preview.png" />
+    <meta property="og:description" content="Tech tips for dark mode lovers" />
+</head>
+
+<body class="page-grid-body">
+    <header class="page-grid-header">
+        <a class="header-logo" href="../"></a>
+    </header>
+    <main class="page-grid-content">
+        <article>
+            <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I make my website support dark mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Provide a dark theme with the prefers-color-scheme CSS media query, and declare color-scheme: light dark so the browser knows your site handles both schemes. Once you ship a real dark theme, automatic features such as Safari's Adaptive Dark Mode defer to your design instead of applying their own filter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop Dark Reader from changing my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the meta tag color-scheme with content set to dark to the page head. It tells Dark Reader your page is already dark, so it keeps your own design instead of generating a theme over it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add a dark mode toggle using Dark Reader?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The open-source darkreader npm package uses the same engine as the browser extension. Call enable(), auto() or disable() to generate a dark theme for your own site on demand."
+      }
+    }
+  ]
+}
+</script><h1>How to adopt your website for dark mode</h1>
+<p>Browsers and extensions now darken pages on their own — Safari&#39;s <strong>Adaptive Dark Mode</strong> and the <strong>Dark Reader</strong> extension among them. When your site ships its own dark theme, you decide how it looks. When it doesn&#39;t, an automatic filter decides for you, and the result can be inconsistent. Here&#39;s how to take control for both.</p>
+<h2>1. Ship a real dark theme</h2>
+<p>Define your colors as variables and override them inside a <code>prefers-color-scheme: dark</code> media query:</p>
+<pre><code class="language-css">:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181a1b;
+    --text: #e8e6e3;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+</code></pre>
+<h2>2. Declare that you support both schemes</h2>
+<p>Set <code>color-scheme</code> so the browser renders form controls, scrollbars and system defaults to match — and knows it doesn&#39;t need to darken the page for you:</p>
+<pre><code class="language-css">:root {
+  color-scheme: light dark;
+}
+</code></pre>
+<p>Once a genuine dark theme is in place, Safari&#39;s Adaptive Dark Mode and similar auto-darkening features step aside and show your design instead of a generated one.</p>
+<h2>3. Tell Dark Reader you already have dark mode</h2>
+<p>Dark Reader generates its own theme by default. Declaring your color scheme in the <code>&lt;head&gt;</code> tells both the browser and Dark Reader that your site already handles dark mode, so it won&#39;t darken the page a second time:</p>
+<pre><code class="language-html">&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;
+</code></pre>
+<p>Use <code>content=&quot;dark&quot;</code> for a page that is already dark, or <code>content=&quot;light dark&quot;</code> if you switch themes based on the visitor&#39;s preference.</p>
+<h2>4. Optional: add a dark mode toggle with Dark Reader</h2>
+<p>The extension&#39;s engine is open source and published as the <a href="https://www.npmjs.com/package/darkreader"><code>darkreader</code></a> npm package, so you can offer the same one-click dark mode on your own site:</p>
+<pre><code class="language-js">import { enable, auto, disable } from &#39;darkreader&#39;;
+
+// Follow the system setting
+auto({ brightness: 100, contrast: 90, sepia: 10 });
+
+// Or wire it to a button
+enable({ brightness: 100, contrast: 90, sepia: 10 });
+disable();
+</code></pre>
+<h2>Quick checklist</h2>
+<ul>
+<li>A dark theme built with <code>prefers-color-scheme</code></li>
+<li><code>color-scheme</code> declared in CSS or a <code>&lt;meta name=&quot;color-scheme&quot;&gt;</code> tag</li>
+<li><code>content=&quot;dark&quot;</code> on pages that are already dark, so Dark Reader skips them</li>
+<li>Tested in Safari with Adaptive Dark Mode on, and with the Dark Reader extension installed</li>
+</ul>
+<h2>FAQ</h2>
+<h3>How do I stop Dark Reader from changing my website?</h3>
+<p>Add <code>&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;</code> to the page head. It tells Dark Reader your page is already dark, so it keeps your own design instead of generating a theme over it.</p>
+<h3>Will my dark theme turn off Safari&#39;s Adaptive Dark Mode?</h3>
+<p>When your site declares a dark theme through <code>prefers-color-scheme</code> and <code>color-scheme</code>, automatic darkening defers to it, so visitors see the theme you designed rather than a filtered version.</p>
+
+
+            <p>
+                <darkreader-donate-mascot></darkreader-donate-mascot>
+                <script type="module" src="/elements/donate-mascot.js"></script>
+            </p>
+        </article>
+    </main>
+    <aside class="page-grid-inside">
+        <darkreader-backers-header></darkreader-backers-header>
+        <script type="module" src="/elements/sponsors-top.js"></script>
+    </aside>
+    <aside class="page-grid-side">
+        <darkreader-backers-side></darkreader-backers-side>
+        <script type="module" src="/elements/sponsors-right.js"></script>
+    </aside>
+    <aside class="page-grid-ios">
+        <darkreader-ios-side></darkreader-ios-side>
+        <script type="module" src="/elements/ios.js"></script>
+    </aside>
+    <script>
+        document.querySelectorAll('video').forEach((video) => {
+            video.addEventListener('click', () => {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
